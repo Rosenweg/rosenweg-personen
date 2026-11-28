@@ -2,54 +2,122 @@
 import 'package:flutter/material.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
-import 'eintraege.dart';
+import '../befugnis.dart';
+import '../personen.dart';
+import 'dubletten.dart';
+import 'konten.dart';
+import 'loeschungen.dart';
+import 'personen_liste.dart';
 
-/// Die App nach der Anmeldung. Das Geruest aus rosenweg_basis legt die
-/// Bereiche ([GeruestZiel]) auf dem Handy unten und am Desktop (ab 840 px,
-/// Stationen, Laptops) links als Leiste ab; der Inhalt bleibt am Desktop
-/// mittig begrenzt.
+/// Die App nach der Anmeldung. Bereiche – auf dem Handy unten, am Computer
+/// links:
 ///
-/// Hier die eigenen Bereiche eintragen. Die Vorlage zeigt drei: eine
-/// Uebersicht, "Einträge" (Bausteine Liste, Formular, Rechte – siehe
-/// eintraege.dart) und "Mein Konto" (GET /api/auth/me, als Beispiel fuer
-/// einen API-Aufruf mit Laden, Fehler und Nochmals).
-class Haupt extends StatelessWidget {
+///  * Personen: Liste, Suche, anlegen, bearbeiten, Export (CSV, mit Protokoll)
+///  * Dubletten: Kandidaten der API, Vorschau, Zusammenfuehren
+///  * Löschungen: vorgemerkte Konto-Löschungen, „Manuell zu prüfen“, Anlage
+///    erneut bereinigen, Verlauf; Sofort löschen nur Technik/Praesident mit
+///    frischer Konto-Anmeldung
+///  * Konten: Bewohner und Gruppen (zogen aus Objekte hierher)
+///
+/// Immer blau, ohne Umschalten. Ohne das Seitenrecht `wohnungsverwaltung`
+/// kommt niemand hinein. Es werden keine Personendaten auf dem Geraet
+/// gespeichert (nur im Speicher, solange die App laeuft).
+class Haupt extends StatefulWidget {
   const Haupt({super.key, required this.sitzung});
   final RosenwegSitzung sitzung;
 
   @override
+  State<Haupt> createState() => _HauptState();
+}
+
+class _HauptState extends State<Haupt> {
+  late final api = PersonenApi(widget.sitzung.api);
+
+  @override
+  void initState() {
+    super.initState();
+    final r = widget.sitzung.rechte;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !r.geladen && !r.laedt) r.laden().then((_) {}, onError: (_) {});
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final app = sitzung.app;
-    return RosenwegGeruest(
-      titel: Text(app.name),
-      logo: Padding(
-        padding: const EdgeInsets.all(10),
-        // Logo in der Gruppenfarbe der Person, wechselt live (docs/gruppenfarbe.md)
-        child: FarbLogo(sitzung: sitzung, klein: true),
-      ),
-      aktionen: [_Menue(sitzung: sitzung)],
-      ziele: [
-        GeruestZiel(
-          titel: 'Übersicht',
-          symbol: Icons.home_outlined,
-          gewaehltSymbol: Icons.home,
-          seite: (_) => UebersichtSeite(sitzung: sitzung),
-        ),
-        GeruestZiel(
-          titel: 'Einträge',
-          symbol: Icons.list_alt_outlined,
-          gewaehltSymbol: Icons.list_alt,
-          seite: (_) => EintraegeSeite(sitzung: sitzung),
-        ),
-        GeruestZiel(
-          titel: 'Mein Konto',
-          symbol: Icons.person_outline,
-          gewaehltSymbol: Icons.person,
-          seite: (_) => KontoSeite(api: sitzung.api),
-        ),
-      ],
+    final s = widget.sitzung;
+    return ListenableBuilder(
+      listenable: s.rechte,
+      builder: (context, _) {
+        final r = s.rechte;
+        if (r.stand == null) {
+          return _Rahmen(
+            sitzung: s,
+            kind: r.fehler != null
+                ? FehlerAnzeige(text: fehlerText(r.fehler!), nochmals: () => r.laden(neu: true).then((_) {}, onError: (_) {}))
+                : const LadeAnzeige(text: 'Berechtigungen werden geprüft …'),
+          );
+        }
+        if (!r.zugang) {
+          return _Rahmen(
+            sitzung: s,
+            kind: const KeineBerechtigungAnzeige(
+              text: 'Rosenweg Personen ist für Ausschuss, Verwaltung, Technik und Präsident. '
+                  'Wenn du die App brauchst, melde dich bei der Technik oder beim Ausschuss.',
+            ),
+          );
+        }
+        final ziele = [
+          GeruestZiel(
+            titel: 'Personen',
+            symbol: Icons.people_outline,
+            gewaehltSymbol: Icons.people,
+            seite: (_) => PersonenSeite(api: api, rechte: r),
+          ),
+          if (r.personenSchreiben)
+            GeruestZiel(
+              titel: 'Dubletten',
+              symbol: Icons.merge_type,
+              seite: (_) => DublettenSeite(api: api, rechte: r),
+            ),
+          if (r.loeschungenSehen)
+            GeruestZiel(
+              titel: 'Löschungen',
+              symbol: Icons.person_remove_outlined,
+              gewaehltSymbol: Icons.person_remove,
+              seite: (_) => LoeschungenSeite(api: api, rechte: r),
+            ),
+          if (r.kontenSehen)
+            GeruestZiel(
+              titel: 'Konten',
+              symbol: Icons.manage_accounts_outlined,
+              gewaehltSymbol: Icons.manage_accounts,
+              seite: (_) => KontenSeite(api: api, rechte: r),
+            ),
+        ];
+        return RosenwegGeruest(
+          titel: Text(s.app.name),
+          logo: Padding(padding: const EdgeInsets.all(10), child: FarbLogo(sitzung: s, klein: true)),
+          aktionen: [_Menue(sitzung: s)],
+          ziele: ziele,
+        );
+      },
     );
   }
+}
+
+/// Geruest ohne Bereiche (Laden, Fehler, kein Zugang).
+class _Rahmen extends StatelessWidget {
+  const _Rahmen({required this.sitzung, required this.kind});
+  final RosenwegSitzung sitzung;
+  final Widget kind;
+
+  @override
+  Widget build(BuildContext context) => RosenwegGeruest(
+        titel: Text(sitzung.app.name),
+        logo: Padding(padding: const EdgeInsets.all(10), child: FarbLogo(sitzung: sitzung, klein: true)),
+        aktionen: [_Menue(sitzung: sitzung)],
+        inhalt: kind,
+      );
 }
 
 /// Menue oben rechts: Anmeldung (echter Stand aus der Basis), Ueber, Abmelden.
@@ -79,84 +147,4 @@ class _Menue extends StatelessWidget {
           if (!sitzung.geteiltesTelefon) const PopupMenuItem(value: 'abmelden', child: Text('Abmelden')),
         ],
       );
-}
-
-class UebersichtSeite extends StatelessWidget {
-  const UebersichtSeite({super.key, required this.sitzung});
-  final RosenwegSitzung sitzung;
-
-  @override
-  Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text('Willkommen${sitzung.name != null ? ', ${sitzung.name}' : ''}',
-              style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 8),
-          Text(sitzung.app.beschreibung),
-          const SizedBox(height: 16),
-          const Hinweis('Hier kommt der Inhalt der App hin. Seiten in lib/seiten/, '
-              'API-Aufrufe über sitzung.api, Vorführdaten in lib/attrappe.dart.'),
-        ],
-      );
-}
-
-/// Beispiel fuer einen API-Aufruf: laden, Fehler mit "Nochmals", Inhalt.
-class KontoSeite extends StatefulWidget {
-  const KontoSeite({super.key, required this.api});
-  final RosenwegApi api;
-
-  @override
-  State<KontoSeite> createState() => _KontoSeiteState();
-}
-
-class _KontoSeiteState extends State<KontoSeite> {
-  Map<String, dynamic>? _ich;
-  Object? _fehler;
-
-  @override
-  void initState() {
-    super.initState();
-    _laden();
-  }
-
-  Future<void> _laden() async {
-    setState(() {
-      _fehler = null;
-      _ich = null;
-    });
-    try {
-      final j = await widget.api.objekt('/api/auth/me');
-      final u = j['user'];
-      if (mounted) setState(() => _ich = u is Map<String, dynamic> ? u : j);
-    } catch (e) {
-      if (mounted) setState(() => _fehler = e);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_fehler != null) return FehlerAnzeige(text: '$_fehler', nochmals: _laden);
-    final ich = _ich;
-    if (ich == null) return const LadeAnzeige();
-    final gruppen = (ich['groups'] as List?)?.join(', ') ?? '';
-    return RefreshIndicator(
-      onRefresh: _laden,
-      child: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Abschnitt(
-            titel: 'Angemeldet als',
-            symbol: Icons.badge_outlined,
-            kind: Column(
-              children: [
-                ListTile(title: const Text('Name'), subtitle: Text('${ich['name'] ?? '–'}')),
-                ListTile(title: const Text('E-Mail'), subtitle: Text('${ich['email'] ?? '–'}')),
-                if (gruppen.isNotEmpty) ListTile(title: const Text('Gruppen'), subtitle: Text(gruppen)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

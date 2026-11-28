@@ -14,12 +14,12 @@ const appAngaben = RosenwegApp(
   beschreibung: 'Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.',
   quelle: 'https://github.com/Rosenweg/rosenweg-personen',
   logo: AssetImage('assets/logo/rosenweg-personen-512.png'),
-  // Farbe des Anmeldeschirms wie der Logo-Grund (assets/logo/erzeugen.sh GRUPPE);
-  // neue-app.sh setzt sie aus werkzeug/logo/flutter-apps.txt
+  // Immer blau (Entscheid Stefan 28.11.2026): Symbol, Thema und Anmeldeschirm
+  // bleiben fuer alle blau, auch fuer Technik und Praesident. Es gibt kein
+  // farbGruppen und kein Umschalten (docs/gruppenfarbe.md der Basis: ohne
+  // farbGruppen bleibt es bei der Mindestfarbe). Wer das Recht
+  // `wohnungsverwaltung` nicht hat, kommt nicht hinein.
   gruppe: RosenwegGruppe.verwaltung,
-  // Hoehere Farben nur, wo die App fuer diese Gruppe etwas freischaltet
-  // (docs/gruppenfarbe.md), z. B. {RosenwegGruppe.verwaltung, RosenwegGruppe.technik};
-  // dazu FARBEN in assets/logo/erzeugen.sh. neue-app.sh --farben setzt beides.
   farbGruppen: {},
 );
 
