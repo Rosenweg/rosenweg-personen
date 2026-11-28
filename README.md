@@ -3,6 +3,25 @@
 <p align="center">Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.</p>
 <p align="center"><a href="docs/anleitung.md">Anleitung</a> · <a href="https://www.rosenweg4303.ch/apps">Herunterladen</a></p>
 
+## Was die App kann
+
+Für Ausschuss, Verwaltung, Technik und Präsident (Seitenrecht `wohnungsverwaltung`; wer es
+nicht hat, kommt nicht hinein). **Immer blau**, auch für Technik und Präsident: Symbol, Logo
+und Farbe wechseln nie.
+
+- **Personen:** Liste und Suche, anlegen, ändern (gilt für alle Wohnungen der Person), Export
+  als CSV (nur Technik/Präsident, Ausschuss und Verwaltung, mit Protokoll). Das Geburtsdatum
+  kennt die App nicht; die Notiz sehen nur Ausschuss und Technik/Präsident.
+- **Dubletten:** Vorschläge der API, Vorschau „wo wird die Person verwendet“, Zusammenführen
+  mit Rückfrage und Protokoll. Mit der Karte bestätigt man zusätzlich per E-Mail.
+- **Löschungen:** 30 Tage Frist, Erinnerung am Tag 23; stoppen und Timer verlängern (auch
+  Ausschuss/Verwaltung der eigenen STWEG), Eintrag entfernen nur Technik, **Sofort löschen**
+  nur Technik/Präsident nach frischer Anmeldung mit dem Konto (die App löst sie aus, nie mit
+  der Karte). „Manuell zu prüfen“, „Anlage erneut bereinigen“, Verlauf.
+- **Konten:** Bewohner und Gruppen (aus Objekte hierher gezogen).
+- Keine Personendaten werden auf dem Gerät gespeichert. Nicht im Katalog der geteilten
+  Telefone, nicht auf den Stationen.
+
 Angelegt mit `werkzeug/neue-app.sh` aus der App-Vorlage von
 [rosenweg-basis](https://github.com/Rosenweg/rosenweg-basis). Anmeldung, API,
 Gerüst, Updater und Logo kommen aus der Basis; hier steht nur, was diese App
@@ -57,8 +76,8 @@ Vor dem Commit `pubspec_overrides.yaml` entfernen und `flutter pub get` laufen l
 3. Die CI baut alle fünf Plattformen, legt das Release `vx.y.z` an und schickt
    APK, `.deb`, DMG und Installer an `/apps`. Ohne neue Version passiert nach dem
    Merge nur die CI.
-4. Stationen: `linux/paket/paket.conf` in os-stationen (`pakete/rosenweg-personen/`)
-   mit Version und Prüfsumme nachführen.
+4. Stationen: keine. Personen gehört nicht auf die Stationen (`stationen_seite` bleibt leer,
+   `linux/paket/paket.conf` wird nicht nach os-stationen kopiert).
 
 ## Lizenz
 

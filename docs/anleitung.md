@@ -1,26 +1,22 @@
 # Rosenweg Personen – Anleitung
 
-Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.
+Für Ausschuss, Verwaltung, Technik und Präsident. Die App ist immer blau.
 
-## Installieren
+## Personen
+Suchen, antippen, ändern. Eine Änderung gilt sofort für alle Wohnungen der Person.
+Gehört eine Person auch zu einer anderen STWEG oder hat sie ein eigenes Konto, ändert sie sich
+selbst im Profil, oder die Technik hilft. „Liste exportieren“ speichert die sichtbaren Personen als CSV;
+das wird protokolliert.
 
-Auf [www.rosenweg4303.ch/apps](https://www.rosenweg4303.ch/apps) die Datei für das
-eigene Gerät laden. An den Rosenweg-Stationen ist die App schon da (Startmenü,
-Bereich „Rosenweg“).
+## Dubletten
+Vorschlag antippen, die Person wählen, die bleibt, Vorschau lesen, bestätigen. Das lässt sich
+nicht rückgängig machen. Gleiche E-Mail mit anderem Namen sind oft Familie.
 
-## Anmelden
+## Löschungen
+Ein Konto wird 30 Tage nach dem Auszug gelöscht; am Tag 23 kommt eine Erinnerung. Du kannst
+stoppen oder den Timer neu starten. „Sofort löschen“ (nur Technik/Präsident) verlangt eine
+Anmeldung mit dem Konto, nicht mit der Karte.
 
-Beim ersten Start „Mit Rosenweg-Konto anmelden“, die Rosenweg-Karte an den Leser
-halten oder den QR-Code mit dem Handy bestätigen. An den Stationen geht es ohne
-Eingabe (Domänenanmeldung). Auf den geteilten Telefonen meldet die Karte am
-Telefon an – in der App gibt es dann kein „Abmelden“.
-
-## Bedienung
-
-*(Hier beschreiben, was die App kann – Bereiche, wichtigste Abläufe, wer was darf.)*
-
-## Aktualisieren
-
-Die App meldet neue Fassungen selbst („Neue Fassung verfügbar“). Auf den
-Stationen und mit Rosenweg Gerät aktualisiert die Technik, dort kommt kein
-Hinweis.
+## Konten
+Bewohner und Gruppen ansehen, Konten anlegen (die Person setzt ihr Passwort selbst), Mitglieder
+einer Gruppe ändern.
