@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rosenweg Personen
+Comment=Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.
+Exec=rosenweg-personen
+# Name im Symbol-Thema (hicolor), kein Pfad.
+Icon=rosenweg-personen
+Terminal=false
+# Dateiname = GTK-Anwendungskennung (APPLICATION_ID in linux/CMakeLists.txt).
+StartupWMClass=ch.rosenweg4303.personen
+# Kategorie "Rosenweg" im Startmenue der Stationen (os-stationen 60-programme.sh)
+Categories=Office;Utility;
+Keywords=Rosenweg;

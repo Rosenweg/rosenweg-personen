@@ -1,0 +1,4 @@
+#!/bin/sh
+# Startet Rosenweg Personen aus /opt/rosenweg-personen (Flutter-Buendel sucht data/
+# und lib/ neben der echten Programmdatei; wie rosenweg-profil, rosenweg-vm).
+exec /opt/rosenweg-personen/rosenweg_personen "$@"
