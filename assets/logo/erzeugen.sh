@@ -13,6 +13,6 @@ BASIS="${1:-../rosenweg-basis}"
 GRUPPE=verwaltung
 # Weitere Gruppenfarben (RosenwegApp.farbGruppen in lib/app.dart), z. B. "verwaltung technik":
 # Logos, Android-Startsymbole (activity-alias) und iOS alternate icons je Farbe
-FARBEN=""
+FARBEN="technik"
 FARBEN="$FARBEN" sh "$BASIS/werkzeug/logo/app-symbole.sh" . rosenweg-personen "Rosenweg Personen" assets/logo/zeichen/personen.svg "$GRUPPE"
 python3 "$BASIS/werkzeug/logo/farben-einbauen.py" . --standard "$GRUPPE" --farben $FARBEN >/dev/null
