@@ -50,13 +50,15 @@ void main() {
     expect(find.text('Neu'), findsNothing);
   });
 
-  test('Immer blau: kein Wechsel nach Gruppe, auch nicht fuer Technik', () {
+  test('Zwei Stufen: Ausschuss/Verwaltung blau, Technik/Praesident/Admin gruen', () {
     expect(appAngaben.gruppe, RosenwegGruppe.verwaltung);
-    expect(appAngaben.farbGruppen, isEmpty);
+    expect(appAngaben.farbGruppen, {RosenwegGruppe.technik});
     final technik = Rechte.ausAuthMe({'groups': ['technik'], 'permissions': {'wohnungsverwaltung': 'write'}});
-    expect(gruppeAusRechten(appAngaben, technik), RosenwegGruppe.verwaltung);
-    final bewohner = Rechte.ausAuthMe({'groups': ['stweg3-eigentuemer']});
-    expect(gruppeAusRechten(appAngaben, bewohner), RosenwegGruppe.verwaltung);
+    expect(gruppeAusRechten(appAngaben, technik), RosenwegGruppe.technik);
+    final admin = Rechte.ausAuthMe({'groups': ['stweg3-verwaltung'], 'role': 'admin'});
+    expect(gruppeAusRechten(appAngaben, admin), RosenwegGruppe.technik);
+    final ausschuss = Rechte.ausAuthMe({'groups': ['stweg3-ausschuss'], 'permissions': {'wohnungsverwaltung': 'write'}});
+    expect(gruppeAusRechten(appAngaben, ausschuss), RosenwegGruppe.verwaltung);
   });
 
   testWidgets('Person aendern: Notiz sichtbar, Schutzregel (409) verstaendlich erklaert', (t) async {

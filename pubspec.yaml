@@ -35,3 +35,5 @@ flutter:
   assets:
     - assets/logo/rosenweg-personen-512.png
     - assets/logo/rosenweg-personen-klein.png
+    - assets/logo/rosenweg-personen-technik-512.png
+    - assets/logo/rosenweg-personen-technik-klein.png
