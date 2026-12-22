@@ -17,6 +17,11 @@ Ein Konto wird 30 Tage nach dem Auszug gelöscht; am Tag 23 kommt eine Erinnerun
 stoppen oder den Timer neu starten. „Sofort löschen“ (nur Technik/Präsident) verlangt eine
 Anmeldung mit dem Konto, nicht mit der Karte.
 
+Wer Löschungen sehen darf, bekommt eine Benachrichtigung, sobald ein Konto neu zur Löschung
+vorgemerkt ist oder neu unter „Manuell zu prüfen“ steht – auf Android sofort (Google FCM, sonst
+eigene Verbindung zum Rosenweg; spätestens nach 15 Minuten), auch bei geschlossener App. Sie nennt
+nur die STWEG, keinen Namen; ist die Vormerkung erledigt oder gestoppt, verschwindet sie.
+
 ## Konten
 Bewohner und Gruppen ansehen, Konten anlegen (die Person setzt ihr Passwort selbst), Mitglieder
 einer Gruppe ändern.

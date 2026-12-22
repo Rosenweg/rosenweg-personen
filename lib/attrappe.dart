@@ -46,7 +46,8 @@ class Attrappe implements Transport {
         'wohnungen': [for (final x in w) {'wohnung_id': id, 'stweg': x.$1, 'bezeichnung': x.$2, 'rolle': x.$3}],
       };
 
-  late final _loeschungen = <Map<String, dynamic>>[
+  /// Vorgemerkte Konto-Loeschungen (Tests duerfen ergaenzen).
+  late final loeschungen = <Map<String, dynamic>>[
     {'id': 1, 'email': 'bewohner.alt@example.org', 'name': 'Bruno Alt', 'stweg': 3, 'scheduled_at': DateTime.now().add(const Duration(days: 12)).toIso8601String(), 'cancelled': false, 'reminder_sent': false, 'manuell_pruefen': false},
     {'id': 2, 'email': 'clara.neu@example.org', 'name': 'Clara Neu', 'stweg': 3, 'scheduled_at': DateTime.now().add(const Duration(days: 5)).toIso8601String(), 'cancelled': true, 'reminder_sent': true, 'manuell_pruefen': false},
     {'id': 3, 'email': 'ausschuss.alt@example.org', 'name': 'Dora Ausschuss', 'stweg': 3, 'scheduled_at': DateTime.now().toIso8601String(), 'cancelled': false, 'manuell_pruefen': true, 'grund': 'Konto hat weitere Gruppen'},
@@ -95,7 +96,7 @@ class Attrappe implements Transport {
       case 'POST /api/objekte/export':
         return (status: 200, json: {'ok': true});
       case 'GET /api/admin/pending-deletions':
-        return (status: 200, json: {'deletions': _loeschungen});
+        return (status: 200, json: {'deletions': loeschungen});
       case 'GET /api/admin/pending-deletions/nachlauf':
         return (status: 200, json: {'eintraege': [
           {'id': 1, 'email': 'fruehere.person@example.org', 'name': 'Frühere Person', 'stweg': 3, 'bereich': 'anlage', 'offen': ['sip'], 'versuche': 4, 'letzter_fehler': 'sip: Zeitüberschreitung'},
@@ -135,7 +136,7 @@ class Attrappe implements Transport {
     }
     if (teile.length >= 6 && teile[3] == 'pending-deletions') {
       final id = int.tryParse(teile[4]) ?? 0;
-      final l = _loeschungen.where((x) => x['id'] == id).firstOrNull;
+      final l = loeschungen.where((x) => x['id'] == id).firstOrNull;
       if (l != null) {
         switch (teile[5]) {
           case 'cancel':
@@ -145,13 +146,13 @@ class Attrappe implements Transport {
             l['scheduled_at'] = DateTime.now().add(const Duration(days: 30)).toIso8601String();
           case 'sofort':
             if (!frisch) return (status: 403, json: {'error': 'Bitte neu anmelden', 'reauth': true});
-            _loeschungen.remove(l);
+            loeschungen.remove(l);
         }
         return (status: 200, json: {'ok': true});
       }
     }
     if (methode == 'DELETE' && teile.length == 5 && teile[3] == 'pending-deletions') {
-      _loeschungen.removeWhere((x) => x['id'] == int.tryParse(teile[4]));
+      loeschungen.removeWhere((x) => x['id'] == int.tryParse(teile[4]));
       return (status: 200, json: {'ok': true});
     }
     if (methode == 'GET' && teile.length == 5 && teile[3] == 'groups') {
