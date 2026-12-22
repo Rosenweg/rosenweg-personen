@@ -23,8 +23,12 @@ import 'personen_liste.dart';
 /// kommt niemand hinein. Es werden keine Personendaten auf dem Geraet
 /// gespeichert (nur im Speicher, solange die App laeuft).
 class Haupt extends StatefulWidget {
-  const Haupt({super.key, required this.sitzung});
+  const Haupt({super.key, required this.sitzung, this.hintergrund});
   final RosenwegSitzung sitzung;
+
+  /// Abfrage im Hintergrund beim System anmelden (main.dart); null = nicht
+  /// (Attrappe, Tests).
+  final Future<void> Function()? hintergrund;
 
   @override
   State<Haupt> createState() => _HauptState();
@@ -40,6 +44,36 @@ class _HauptState extends State<Haupt> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && !r.geladen && !r.laedt) r.laden().then((_) {}, onError: (_) {});
     });
+    if (widget.hintergrund != null) r.addListener(_benachrichtigungen);
+  }
+
+  bool _eingerichtet = false;
+
+  /// Sobald feststeht, dass die Person Konto-Loeschungen sehen darf:
+  /// Benachrichtigungen einrichten, Abfrage im Hintergrund anmelden, beim
+  /// ersten Mal um Erlaubnis fragen. Ohne das Recht nichts.
+  Future<void> _benachrichtigungen() async {
+    final s = widget.sitzung;
+    if (_eingerichtet || !mounted || widget.hintergrund == null || s.rechte.stand == null || !s.rechte.loeschungenSehen) return;
+    _eingerichtet = true;
+    try {
+      s.vorAbmelden(() => HintergrundAbfrage.abmelden(s.app));
+      await Benachrichtigung.einrichten(s.app);
+      await widget.hintergrund?.call();
+      final sp = await AppSpeicher.app();
+      if (await sp.lesen('erlaubnis-gefragt') != true) {
+        await sp.schreiben('erlaubnis-gefragt', true);
+        await Benachrichtigung.erlaubnisFragen();
+      }
+    } catch (e) {
+      Protokoll.schreiben('Benachrichtigungen', e);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.hintergrund != null) widget.sitzung.rechte.removeListener(_benachrichtigungen);
+    super.dispose();
   }
 
   @override
