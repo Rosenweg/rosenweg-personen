@@ -154,7 +154,7 @@ class _PersonSeiteState extends State<PersonSeite> {
           ],
           felder: [
             if (!neu) const Hinweis('Eine Änderung gilt sofort für alle Wohnungen dieser Person.'),
-            if (!_schreiben) const Hinweis('Du darfst Personen ansehen, aber nicht ändern.', art: HinweisArt.warnung),
+            if (!_schreiben) const Hinweis('Sie dürfen Personen ansehen, aber nicht ändern.', art: HinweisArt.warnung),
             TextFeld(name: 'anrede', titel: 'Anrede', controller: _anrede, hinweis: 'z. B. Herr, Frau, Familie', aktiv: _schreiben),
             TextFeld(name: 'vorname', titel: 'Vorname', controller: _vorname, aktiv: _schreiben),
             TextFeld(name: 'nachname', titel: 'Nachname', controller: _nachname, aktiv: _schreiben),

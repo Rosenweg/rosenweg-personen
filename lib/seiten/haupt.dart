@@ -96,7 +96,7 @@ class _HauptState extends State<Haupt> {
             sitzung: s,
             kind: const KeineBerechtigungAnzeige(
               text: 'Rosenweg Personen ist für Ausschuss, Verwaltung, Technik und Präsident. '
-                  'Wenn du die App brauchst, melde dich bei der Technik oder beim Ausschuss.',
+                  'Wenn Sie die App brauchen, melden Sie sich bitte bei der Technik oder beim Ausschuss.',
             ),
           );
         }
