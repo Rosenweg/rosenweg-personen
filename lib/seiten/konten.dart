@@ -160,7 +160,7 @@ class _KontoSeiteState extends State<KontoSeite> {
               ),
           ],
           felder: [
-            if (!aendern) const Hinweis('Du darfst Konten ansehen, aber nicht ändern.', art: HinweisArt.warnung),
+            if (!aendern) const Hinweis('Sie dürfen Konten ansehen, aber nicht ändern.', art: HinweisArt.warnung),
             TextFeld(name: 'name', titel: 'Name', controller: _name, pflicht: true, aktiv: aendern),
             TextFeld(
               name: 'email',

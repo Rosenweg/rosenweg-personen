@@ -2,7 +2,7 @@
 Type=Application
 Version=1.0
 Name=Rosenweg Personen
-Comment=Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.
+Comment=Personen Ihrer STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.
 Exec=rosenweg-personen
 # Name im Symbol-Thema (hicolor), kein Pfad.
 Icon=rosenweg-personen

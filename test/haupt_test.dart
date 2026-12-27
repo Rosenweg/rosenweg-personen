@@ -141,7 +141,7 @@ void main() {
     expect(find.text('Eintrag entfernen'), findsOneWidget);
     await t.tap(find.text('Sofort löschen …'));
     await t.pumpAndSettle();
-    expect(find.textContaining('neu mit deinem Rosenweg-Konto'), findsOneWidget);
+    expect(find.textContaining('neu mit Ihrem Rosenweg-Konto'), findsOneWidget);
     await t.tap(find.text('Sofort löschen').last);
     await t.pumpAndSettle();
     expect(a.anfragen.any((r) => r.methode == 'POST' && r.pfad.endsWith('/1/sofort')), isTrue);

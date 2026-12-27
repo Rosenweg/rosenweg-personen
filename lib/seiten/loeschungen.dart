@@ -74,7 +74,7 @@ class _LoeschungenSeiteState extends State<LoeschungenSeite> {
   }
 
   Future<void> _stoppen(Loeschung l) async {
-    if (!await frage(context, 'Löschung stoppen?', 'Das Konto von ${l.anzeigeName} bleibt bestehen. Du kannst den Timer später wieder starten.', ja: 'Stoppen')) return;
+    if (!await frage(context, 'Löschung stoppen?', 'Das Konto von ${l.anzeigeName} bleibt bestehen. Sie können den Timer später wieder starten.', ja: 'Stoppen')) return;
     await _tun(() => widget.api.stoppen(l.id), 'Gestoppt: ${l.anzeigeName}.');
   }
 
@@ -99,7 +99,7 @@ class _LoeschungenSeiteState extends State<LoeschungenSeite> {
       'Sofort löschen?',
       'Das Konto von ${l.anzeigeName} wird jetzt gelöscht, danach Telefonanlage, Mailbox und Karten. '
       'Das lässt sich nicht rückgängig machen.\n\n'
-      'Dazu musst du dich neu mit deinem Rosenweg-Konto anmelden (nicht mit der Karte).',
+      'Dazu müssen Sie sich neu mit Ihrem Rosenweg-Konto anmelden (nicht mit der Karte).',
       ja: 'Sofort löschen',
       gefaehrlich: true,
     );

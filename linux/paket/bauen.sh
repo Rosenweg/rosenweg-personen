@@ -196,7 +196,7 @@ Section: utils
 Priority: optional
 Homepage: https://github.com/Rosenweg/rosenweg-personen
 Description: Rosenweg Personen
- Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.
+ Personen Ihrer STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.
  Mit dem Rosenweg-Konto anmelden (an den Stationen still mit der
  Domänenanmeldung). Auf den Stationen aktualisiert os-stationen das Paket,
  auf anderen Debian-Rechnern die App selbst (Quelle: /apps).

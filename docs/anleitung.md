@@ -13,7 +13,7 @@ Vorschlag antippen, die Person wählen, die bleibt, Vorschau lesen, bestätigen.
 nicht rückgängig machen. Gleiche E-Mail mit anderem Namen sind oft Familie.
 
 ## Löschungen
-Ein Konto wird 30 Tage nach dem Auszug gelöscht; am Tag 23 kommt eine Erinnerung. Du kannst
+Ein Konto wird 30 Tage nach dem Auszug gelöscht; am Tag 23 kommt eine Erinnerung. Sie können
 stoppen oder den Timer neu starten. „Sofort löschen“ (nur Technik/Präsident) verlangt eine
 Anmeldung mit dem Konto, nicht mit der Karte.
 

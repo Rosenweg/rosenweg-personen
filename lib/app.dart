@@ -11,7 +11,7 @@ const appAngaben = RosenwegApp(
   kennung: 'ch.rosenweg4303.personen',
   name: 'Rosenweg Personen',
   ordner: 'rosenweg-personen',
-  beschreibung: 'Personen deiner STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.',
+  beschreibung: 'Personen Ihrer STWEG pflegen, Dubletten zusammenführen, Konto-Löschungen begleiten, Bewohner und Gruppen verwalten.',
   quelle: 'https://github.com/Rosenweg/rosenweg-personen',
   logo: AssetImage('assets/logo/rosenweg-personen-512.png'),
   // Zwei Stufen (Entscheid Stefan 02.12.2026): Ausschuss und Verwaltung ihrer STWEG blau
